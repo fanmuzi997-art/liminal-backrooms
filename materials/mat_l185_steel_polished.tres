@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_rail_steel_albedo.png" id="1_h4m16"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_rail_steel_normal.png" id="2_yvq3t"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_rail_steel_roughness.png" id="3_cqu1j"]
+
+[resource]
+resource_name = "mat_l185_steel_polished"
+albedo_texture = ExtResource("1_h4m16")
+metallic = 0.94
+roughness_texture = ExtResource("3_cqu1j")
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = ExtResource("2_yvq3t")
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+uv1_triplanar = true
+uv1_world_triplanar = true

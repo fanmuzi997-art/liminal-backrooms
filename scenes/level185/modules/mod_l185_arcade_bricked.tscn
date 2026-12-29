@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_arcade_bay_bricked.glb" id="1_fwbgf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0odt8"]
+size = Vector3(1.44, 6.5, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cla5l"]
+size = Vector3(1.44, 6.5, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwifs"]
+size = Vector3(1.44, 1.6, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ad6hv"]
+size = Vector3(1.44, 4.6, 5)
+
+[node name="mod_l185_arcade_bricked" type="Node3D" unique_id=230928482]
+
+[node name="Model" type="Node3D" parent="." unique_id=288751717 instance=ExtResource("1_fwbgf")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1156694360]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1898316975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -4.25)
+shape = SubResource("BoxShape3D_0odt8")
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="StaticBody3D" unique_id=250072550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 4.25)
+shape = SubResource("BoxShape3D_cla5l")
+
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="StaticBody3D" unique_id=291693522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+shape = SubResource("BoxShape3D_vwifs")
+
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="StaticBody3D" unique_id=1299501221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_ad6hv")

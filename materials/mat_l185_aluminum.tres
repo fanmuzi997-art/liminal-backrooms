@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_albedo.png" id="1_xmdvg"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_normal.png" id="2_wwlld"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_roughness.png" id="3_byn5s"]
+
+[resource]
+resource_name = "mat_l185_aluminum"
+albedo_color = Color(0.76, 0.78, 0.81, 1)
+albedo_texture = ExtResource("1_xmdvg")
+metallic = 0.88
+roughness = 0.8
+roughness_texture = ExtResource("3_byn5s")
+normal_enabled = true
+normal_scale = 0.36
+normal_texture = ExtResource("2_wwlld")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_world_triplanar = true

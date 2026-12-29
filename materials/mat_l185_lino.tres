@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_lino_albedo.png" id="1_sdm1a"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_lino_normal.png" id="2_eoha0"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_lino_roughness.png" id="3_i8345"]
+
+[resource]
+resource_name = "mat_l185_lino"
+albedo_texture = ExtResource("1_sdm1a")
+roughness_texture = ExtResource("3_i8345")
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = ExtResource("2_eoha0")
+clearcoat_enabled = true
+clearcoat = 0.08
+clearcoat_roughness = 0.28

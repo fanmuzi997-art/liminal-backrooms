@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "mat_l185_clock_hand"
+albedo_color = Color(0.03, 0.03, 0.035, 1)
+roughness = 0.34
+clearcoat_enabled = true
+clearcoat = 0.15
+clearcoat_roughness = 0.18

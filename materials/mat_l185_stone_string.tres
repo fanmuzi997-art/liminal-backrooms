@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/level185_dressed_stone.gdshader" id="1_aad8g"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_york_stone_albedo.png" id="2_woemg"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_york_stone_normal.png" id="3_31g6u"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_york_stone_roughness.png" id="4_jcelp"]
+
+[resource]
+resource_name = "mat_l185_stone_string"
+render_priority = 0
+shader = ExtResource("1_aad8g")
+shader_parameter/stone_albedo = ExtResource("2_woemg")
+shader_parameter/stone_normal = ExtResource("3_31g6u")
+shader_parameter/stone_roughness = ExtResource("4_jcelp")
+shader_parameter/stone_tint = Color(0.6, 0.57, 0.5, 1)
+shader_parameter/tile_m = 0.78
+shader_parameter/normal_strength = null
+shader_parameter/weathering = 0.34
+shader_parameter/base_soil = 0.0
+shader_parameter/ground_weathering = true

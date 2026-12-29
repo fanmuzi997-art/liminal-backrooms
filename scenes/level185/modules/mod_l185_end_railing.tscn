@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_end_railing.glb" id="1_r7apy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ctry5"]
+size = Vector3(2.4, 1.1, 0.12)
+
+[node name="mod_l185_end_railing" type="Node3D" unique_id=590269154]
+
+[node name="Model" type="Node3D" parent="." unique_id=782099762 instance=ExtResource("1_r7apy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=920644842]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=26813570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_ctry5")

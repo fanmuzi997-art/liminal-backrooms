@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_albedo.png" id="1_inuso"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_normal.png" id="2_j81yn"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_roughness.png" id="3_5cqxt"]
+
+[resource]
+resource_name = "mat_l185_coach_wood"
+albedo_texture = ExtResource("1_inuso")
+roughness = 0.88
+roughness_texture = ExtResource("3_5cqxt")
+normal_enabled = true
+normal_scale = 0.52
+normal_texture = ExtResource("2_j81yn")
+clearcoat_enabled = true
+clearcoat = 0.18
+clearcoat_roughness = 0.23
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -5,6 +5,7 @@ extends EditorScenePostImport
 ## Automatically maps any glTF material slot named "mat_*" to res://materials/<name>.tres
 ## (preserving all custom world-space shaders on re-export from Blender!), sets GI_MODE_STATIC,
 ## and applies shadow-casting conventions for ceiling T-bars and luminous diffusers.
+## Note: alpha-transparent glass materials (L185 skylight / train windows) never cast shadows via Forward+ alpha pipeline.
 
 const MATERIALS_DIR := "res://materials/"
 
@@ -20,7 +21,7 @@ func _process_node(node: Node) -> void:
 		mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 
 		var lname := mi.name.to_lower()
-		if "ceiling_tbar" in lname or "troffer_diffuser" in lname or "ceiling_hvac" in lname or "floor_ao_" in lname:
+		if "ceiling_tbar" in lname or "troffer_diffuser" in lname or "ceiling_hvac" in lname or "floor_ao_" in lname or "skylight_glass" in lname or "window_glass" in lname:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if "floor_ao_" in lname:
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

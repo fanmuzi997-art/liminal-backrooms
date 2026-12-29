@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_clock_face_albedo.png" id="1_2mrws"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_clock_face_normal.png" id="2_gwlmr"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_clock_face_roughness.png" id="3_csrc5"]
+
+[resource]
+resource_name = "mat_l185_clock_face"
+albedo_texture = ExtResource("1_2mrws")
+metallic_specular = 0.46
+roughness_texture = ExtResource("3_csrc5")
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = ExtResource("2_gwlmr")
+clearcoat_enabled = true
+clearcoat = 0.12
+clearcoat_roughness = 0.22

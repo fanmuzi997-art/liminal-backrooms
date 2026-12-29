@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_way_out_albedo.png" id="1_di0tl"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_way_out_normal.png" id="2_2tott"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_way_out_roughness.png" id="3_658eu"]
+
+[resource]
+resource_name = "mat_l185_sign_way_out"
+albedo_texture = ExtResource("1_di0tl")
+metallic_specular = 0.48
+roughness_texture = ExtResource("3_658eu")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_2tott")
+clearcoat_enabled = true
+clearcoat = 0.16
+clearcoat_roughness = 0.2

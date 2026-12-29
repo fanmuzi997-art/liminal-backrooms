@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_albedo.png" id="1_bgxe0"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_normal.png" id="2_qbmyk"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_roughness.png" id="3_4t3x2"]
+
+[resource]
+resource_name = "mat_l185_valley_lead"
+albedo_color = Color(0.78, 0.8, 0.84, 1)
+albedo_texture = ExtResource("1_bgxe0")
+metallic = 0.76
+roughness = 0.94
+roughness_texture = ExtResource("3_4t3x2")
+normal_enabled = true
+normal_scale = 0.42
+normal_texture = ExtResource("2_qbmyk")
+uv1_scale = Vector3(1.15, 1.15, 1.15)
+uv1_triplanar = true
+uv1_world_triplanar = true

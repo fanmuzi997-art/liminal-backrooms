@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_platform_bench.glb" id="1_qbt8f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_utrar"]
+size = Vector3(2.2, 0.9, 0.62)
+
+[node name="mod_l185_platform_bench" type="Node3D" unique_id=393325662]
+
+[node name="Model" type="Node3D" parent="." unique_id=105014703 instance=ExtResource("1_qbt8f")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=763586312]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1420306385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.03)
+shape = SubResource("BoxShape3D_utrar")

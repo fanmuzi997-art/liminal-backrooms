@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/level185_skylight_glass.gdshader" id="1_veylr"]
+
+[resource]
+resource_name = "mat_l185_skylight_glass"
+render_priority = 0
+shader = ExtResource("1_veylr")
+shader_parameter/glass_tint = Color(0.88, 0.86, 0.79, 1)
+shader_parameter/base_alpha = 0.1
+shader_parameter/dirt_alpha = 0.22
+shader_parameter/sun_direction = Vector3(0.341351, -0.86341727, -0.3714702)
+shader_parameter/scatter_tint = Color(1, 0.84, 0.6, 1)

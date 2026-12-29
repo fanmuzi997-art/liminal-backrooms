@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_outer_wall_bay.glb" id="1_l85s7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xhgub"]
+size = Vector3(1.04, 7.3, 12)
+
+[node name="mod_l185_outer_wall_bay" type="Node3D" unique_id=134701105]
+
+[node name="Model" type="Node3D" parent="." unique_id=461679340 instance=ExtResource("1_l85s7")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1185744674]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1288024613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 2.35, 0)
+shape = SubResource("BoxShape3D_xhgub")

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_albedo.png" id="1_70fxi"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_normal.png" id="2_tlwx0"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_metal_roughness.png" id="3_dypp7"]
+
+[resource]
+resource_name = "mat_l185_brass"
+albedo_color = Color(0.64, 0.5, 0.27, 1)
+albedo_texture = ExtResource("1_70fxi")
+metallic = 0.86
+roughness = 0.76
+roughness_texture = ExtResource("3_dypp7")
+normal_enabled = true
+normal_scale = 0.24
+normal_texture = ExtResource("2_tlwx0")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_bogie_3axle.glb" id="1_c01ae"]
+
+[node name="mod_l185_bogie_3axle" type="Node3D" unique_id=1752724751]
+
+[node name="Model" type="Node3D" parent="." unique_id=2079737194 instance=ExtResource("1_c01ae")]

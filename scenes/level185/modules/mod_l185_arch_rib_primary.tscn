@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_arch_rib_primary.glb" id="1_wf22t"]
+
+[node name="mod_l185_arch_rib_primary" type="Node3D" unique_id=1625680462]
+
+[node name="Model" type="Node3D" parent="." unique_id=74178157 instance=ExtResource("1_wf22t")]

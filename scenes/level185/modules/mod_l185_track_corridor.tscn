@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_track_corridor.glb" id="1_8c6od"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iyigj"]
+size = Vector3(3.6, 0.4, 126)
+
+[node name="mod_l185_track_corridor" type="Node3D" unique_id=45122173]
+
+[node name="Model" type="Node3D" parent="." unique_id=775291290 instance=ExtResource("1_8c6od")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1929906705]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1788542888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.26, -63)
+shape = SubResource("BoxShape3D_iyigj")

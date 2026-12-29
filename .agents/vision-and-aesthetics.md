@@ -7,12 +7,14 @@
 ## 1. 核心技术栈与主场景结构
 
 - **引擎与工具链**：**Godot 4.8+（Forward+ / D3D12 / Jolt Physics）** + **Blender 5.x（`.blend` → glTF 2.0 `.glb`）** + **Python 3（NumPy / Pillow）** 离线 PBR 贴图工具链。
-- **场景入口**：
-  - 主场景：`scenes/main/level0_infinite.tscn`（无限 3D 多楼层流式 Level 0，出生点精准致敬经典 `OGLevel0.jpg` 构图并向四面八方与上下楼层无缝延展）。
-  - 归档样板：`scenes/main/room0_archive.tscn`（保留原单房间光影基线验证场景）。
+- **场景入口**（多场景**完全独立加载**，无任何跨层级传送门或切场景耦合）：
+  - **当前默认主场景**：`scenes/main/level185_pilot.tscn`（Level 185 试点区：维多利亚双拱车站 4+4 站台、天窗主采光、20×2 翻牌记分牌、可进入静态英铁蓝灰列车车厢，详见 [level-185-pilot.md](level-185-pilot.md)）。
+  - **保留的 Level 0 独立主场景**：`scenes/main/level0_infinite.tscn`（无限 3D 多楼层流式 Level 0，出生点精准致敬经典 `OGLevel0.jpg` 构图并向四面八方与上下楼层无缝延展）。
+  - **Level 0 归档样板**：`scenes/main/room0_archive.tscn`（保留原单房间光影基线验证场景）。
 - **世界观与扩展基准**：[The Backrooms Wiki — Normal Levels (Cluster I)](https://backrooms-wiki.wikidot.com/normal-levels-i)
-  - 当前完整复现 [Level 0 — "Threshold" / "The Lobby"](https://backrooms-wiki.wikidot.com/level-0) 的核心基础视觉（暂不含 `Arches`、`Pillars`、`Holes`、`Blackout Zones`、`Red Rooms` 等 5 类结构变体与子层级）。
-  - 代码中已预留 `ZoneType` 扩展钩子（见 `scripts/level0_world.gd`），所有资产、材质与流式架构面向 Level 0 变体及 Cluster I 后续层级（Level 1、Level 2 等）平滑扩展。
+  - 完整复现 [Level 0 — "Threshold" / "The Lobby"](https://backrooms-wiki.wikidot.com/level-0) 的核心基础视觉（暂不含 `Arches`、`Pillars`、`Holes`、`Blackout Zones`、`Red Rooms` 等 5 类结构变体与子层级）。
+  - 新增复现 [Level 185 — "The Next Train to Depart From Platform _____"](https://backrooms-wiki.wikidot.com/level-185) 的前段试点区域（CC BY-SA 3.0，Greggita Mahayfaio）；仅作独立静态试点，列车静止、机车驾驶室锁闭、不实现跨层级乘车旅行。
+  - 代码中已预留 `ZoneType` 扩展钩子（见 `scripts/level0_world.gd`），Level 0 流式架构与资产不受 Level 185 独立目录与 `l185_` 前缀资产影响。
 
 ---
 

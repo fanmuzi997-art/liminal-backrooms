@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_wall_sign.glb" id="1_d1tdy"]
+[ext_resource type="Material" path="res://materials/mat_l185_sign_entrance.tres" id="2_645bj"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_hwio3"]
+size = Vector2(1.2, 0.45)
+
+[node name="mod_l185_entrance_sign" type="Node3D" unique_id=1568404839]
+
+[node name="FrameModel" type="Node3D" parent="." unique_id=1558364546 instance=ExtResource("1_d1tdy")]
+
+[node name="SignFaceFront" type="MeshInstance3D" parent="." unique_id=1460312421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0035)
+material_override = ExtResource("2_645bj")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hwio3")

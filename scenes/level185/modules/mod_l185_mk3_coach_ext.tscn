@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_mk3_coach_ext.glb" id="1_ifa35"]
+[ext_resource type="PackedScene" path="res://assets/models/l185_bogie_2axle.glb" id="2_14tha"]
+[ext_resource type="Material" path="res://materials/mat_l185_cdest_3.tres" id="3_lowh7"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_08kqp"]
+size = Vector2(1.36, 0.3)
+
+[sub_resource type="QuadMesh" id="QuadMesh_a4uxl"]
+size = Vector2(1.36, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_spp55"]
+size = Vector3(2.72, 2.95, 22.8)
+
+[node name="mod_l185_mk3_coach_ext" type="Node3D" unique_id=1395151787]
+
+[node name="CoachBody" type="Node3D" parent="." unique_id=687696571 instance=ExtResource("1_ifa35")]
+
+[node name="Bogie" type="Node3D" parent="." unique_id=1732279718 instance=ExtResource("2_14tha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.6)
+
+[node name="@Node3D@64" type="Node3D" parent="." unique_id=1223961353 instance=ExtResource("2_14tha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.6)
+
+[node name="DestPlateOverlay" type="MeshInstance3D" parent="." unique_id=1187393772]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4, 2.24, 9.12)
+material_override = ExtResource("3_lowh7")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_08kqp")
+
+[node name="@MeshInstance3D@65" type="MeshInstance3D" parent="." unique_id=1361777201]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.4, 2.24, 9.12)
+material_override = ExtResource("3_lowh7")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_a4uxl")
+
+[node name="CoachCollider" type="StaticBody3D" parent="." unique_id=374013559]
+
+[node name="BoxCol" type="CollisionShape3D" parent="CoachCollider" unique_id=1458975637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+shape = SubResource("BoxShape3D_spp55")

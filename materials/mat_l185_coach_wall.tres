@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_wall_albedo.png" id="1_gvlfb"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_wall_normal.png" id="2_ao4fx"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_wall_roughness.png" id="3_dh6ch"]
+
+[resource]
+resource_name = "mat_l185_coach_wall"
+albedo_texture = ExtResource("1_gvlfb")
+roughness_texture = ExtResource("3_dh6ch")
+normal_enabled = true
+normal_scale = 0.42
+normal_texture = ExtResource("2_ao4fx")
+uv1_triplanar = true
+uv1_world_triplanar = true

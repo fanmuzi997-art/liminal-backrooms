@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_dest_0_albedo.png" id="1_qx2iw"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_dest_0_normal.png" id="2_x5soq"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_coach_dest_0_roughness.png" id="3_egoon"]
+
+[resource]
+resource_name = "mat_l185_cdest_0"
+albedo_texture = ExtResource("1_qx2iw")
+metallic_specular = 0.48
+roughness_texture = ExtResource("3_egoon")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_x5soq")
+clearcoat_enabled = true
+clearcoat = 0.15
+clearcoat_roughness = 0.2

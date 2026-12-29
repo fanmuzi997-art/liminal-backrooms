@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_deltic_body.glb" id="1_dakts"]
+[ext_resource type="PackedScene" path="res://assets/models/l185_bogie_3axle.glb" id="2_xnbc7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_prc1r"]
+size = Vector3(2.72, 2.95, 20.8)
+
+[node name="mod_l185_deltic_power" type="Node3D" unique_id=1049454525]
+
+[node name="LocoBody" type="Node3D" parent="." unique_id=1396923195 instance=ExtResource("1_dakts")]
+
+[node name="Bogie" type="Node3D" parent="." unique_id=2079737194 instance=ExtResource("2_xnbc7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.9)
+
+[node name="@Node3D@22" type="Node3D" parent="." unique_id=1648698750 instance=ExtResource("2_xnbc7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.9)
+
+[node name="LocoCollider" type="StaticBody3D" parent="." unique_id=1981381315]
+
+[node name="BoxCol" type="CollisionShape3D" parent="LocoCollider" unique_id=564398534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+shape = SubResource("BoxShape3D_prc1r")

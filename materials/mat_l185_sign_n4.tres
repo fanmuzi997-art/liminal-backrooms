@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_num_n4_albedo.png" id="1_toxy2"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_num_n4_normal.png" id="2_2p6sk"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_sign_num_n4_roughness.png" id="3_0es76"]
+
+[resource]
+resource_name = "mat_l185_sign_n4"
+albedo_texture = ExtResource("1_toxy2")
+metallic_specular = 0.48
+roughness_texture = ExtResource("3_0es76")
+normal_enabled = true
+normal_scale = 0.55
+normal_texture = ExtResource("2_2p6sk")
+clearcoat_enabled = true
+clearcoat = 0.16
+clearcoat_roughness = 0.2

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_roof_glazing_bars.glb" id="1_ca7r8"]
+
+[node name="mod_l185_roof_bars" type="Node3D" unique_id=1096506552]
+
+[node name="Model" type="Node3D" parent="." unique_id=919986981 instance=ExtResource("1_ca7r8")]

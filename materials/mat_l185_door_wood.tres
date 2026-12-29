@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_albedo.png" id="1_trqes"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_normal.png" id="2_kf3j4"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_wood_warm_roughness.png" id="3_os4ri"]
+
+[resource]
+resource_name = "mat_l185_door_wood"
+albedo_color = Color(0.31, 0.45, 0.37, 1)
+albedo_texture = ExtResource("1_trqes")
+roughness = 0.94
+roughness_texture = ExtResource("3_os4ri")
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = ExtResource("2_kf3j4")
+clearcoat_enabled = true
+clearcoat = 0.1
+clearcoat_roughness = 0.28
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true

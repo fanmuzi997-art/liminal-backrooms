@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/level185_brick.gdshader" id="1_3gekv"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_brick_clay_albedo.png" id="2_0vwxs"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_brick_clay_normal.png" id="3_trm0t"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_brick_clay_roughness.png" id="4_aj8qg"]
+
+[resource]
+resource_name = "mat_l185_brick_voussoir"
+render_priority = 0
+shader = ExtResource("1_3gekv")
+shader_parameter/clay_albedo = ExtResource("2_0vwxs")
+shader_parameter/clay_normal = ExtResource("3_trm0t")
+shader_parameter/clay_roughness = ExtResource("4_aj8qg")
+shader_parameter/geometry_bond = true
+shader_parameter/brick_width = null
+shader_parameter/brick_height = null
+shader_parameter/mortar_width = null
+shader_parameter/clay_tile_m = 0.3
+shader_parameter/tint_buff = Color(0.66, 0.54, 0.42, 1)
+shader_parameter/tint_warm = Color(0.58, 0.44, 0.33, 1)
+shader_parameter/tint_burnt = Color(0.42, 0.32, 0.25, 1)
+shader_parameter/mortar_tint = Color(0.4, 0.37, 0.33, 1)
+shader_parameter/soot_strength = 0.24
+shader_parameter/base_damp_strength = 0.15
+shader_parameter/damp_base_y = 0.0
+shader_parameter/overhang_shadow_y = null
+shader_parameter/bump_scale = 0.76
+shader_parameter/clay_normal_strength = 0.68

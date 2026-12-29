@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_terminus_screen.glb" id="1_7wvqy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ake3n"]
+size = Vector3(61, 18.4, 0.24)
+
+[node name="mod_l185_terminus_screen" type="Node3D" unique_id=2102687055]
+
+[node name="Model" type="Node3D" parent="." unique_id=2050148407 instance=ExtResource("1_7wvqy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=745892300]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=819289389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0.42)
+shape = SubResource("BoxShape3D_ake3n")

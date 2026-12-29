@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_station_clock.glb" id="1_pyuoh"]
+[ext_resource type="Material" path="res://materials/mat_l185_clock_hand.tres" id="2_skqxq"]
+[ext_resource type="Material" path="res://materials/mat_l185_buffer_red.tres" id="3_h8gns"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_l84kt"]
+size = Vector3(0.055, 0.4, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57b5f"]
+size = Vector3(0.04, 0.58, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8jsgm"]
+size = Vector3(0.013, 0.62, 0.008)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w0n7e"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.025
+radial_segments = 16
+
+[node name="mod_l185_station_clock" type="Node3D" unique_id=237472090]
+
+[node name="ClockModel" type="Node3D" parent="." unique_id=540887573 instance=ExtResource("1_pyuoh")]
+
+[node name="HourHand" type="Node3D" parent="." unique_id=1025062440 groups=["l185_hour_hands"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.114)
+
+[node name="@MeshInstance3D@18" type="MeshInstance3D" parent="HourHand" unique_id=1835151885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+material_override = ExtResource("2_skqxq")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_l84kt")
+
+[node name="MinuteHand" type="Node3D" parent="." unique_id=625384629 groups=["l185_min_hands"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.119)
+
+[node name="@MeshInstance3D@19" type="MeshInstance3D" parent="MinuteHand" unique_id=1630044493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = ExtResource("2_skqxq")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_57b5f")
+
+[node name="SecondHand" type="Node3D" parent="." unique_id=284028050 groups=["l185_sec_hands"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.124)
+
+[node name="@MeshInstance3D@20" type="MeshInstance3D" parent="SecondHand" unique_id=1415872933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = ExtResource("3_h8gns")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_8jsgm")
+
+[node name="@MeshInstance3D@21" type="MeshInstance3D" parent="." unique_id=672440550]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.13)
+material_override = ExtResource("2_skqxq")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_w0n7e")

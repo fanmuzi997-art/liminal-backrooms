@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_buffer_stop.glb" id="1_7tfm7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cv2e3"]
+size = Vector3(2.32, 1.3, 0.9)
+
+[node name="mod_l185_buffer_stop" type="Node3D" unique_id=1501156723]
+
+[node name="Model" type="Node3D" parent="." unique_id=1572409901 instance=ExtResource("1_7tfm7")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1059543767]
+
+[node name="BoxCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=2079083093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.05)
+shape = SubResource("BoxShape3D_cv2e3")

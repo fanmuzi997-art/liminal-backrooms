@@ -1,0 +1,231 @@
+{
+  "vault_centers_x": [
+    -15.0,
+    15.0
+  ],
+  "y_spring": 6.0,
+  "r_span": 14.4,
+  "track_centers_x": [
+    -23.1,
+    -15.0,
+    -6.9,
+    6.9,
+    15.0,
+    23.1
+  ],
+  "platforms": [
+    {
+      "x": -27.15,
+      "label": "4",
+      "key": "p4"
+    },
+    {
+      "x": -19.05,
+      "label": "3",
+      "key": "p3"
+    },
+    {
+      "x": -10.95,
+      "label": "2",
+      "key": "p2"
+    },
+    {
+      "x": -2.85,
+      "label": "1",
+      "key": "p1"
+    },
+    {
+      "x": 2.85,
+      "label": "-1",
+      "key": "n1"
+    },
+    {
+      "x": 10.95,
+      "label": "-2",
+      "key": "n2"
+    },
+    {
+      "x": 19.05,
+      "label": "-3",
+      "key": "n3"
+    },
+    {
+      "x": 27.15,
+      "label": "-4",
+      "key": "n4"
+    }
+  ],
+  "platform_len": 126.0,
+  "z_track_south": 12.0,
+  "z_roof_south": 18.0,
+  "z_north": -114.0,
+  "z_screen_south": 18.0,
+  "z_arcade_end": 6.0,
+  "arcade_modules": [
+    {
+      "z": 0.0,
+      "kind": "open"
+    },
+    {
+      "z": -12.0,
+      "kind": "open"
+    },
+    {
+      "z": -24.0,
+      "kind": "bricked"
+    },
+    {
+      "z": -36.0,
+      "kind": "open"
+    },
+    {
+      "z": -48.0,
+      "kind": "open"
+    },
+    {
+      "z": -60.0,
+      "kind": "door"
+    },
+    {
+      "z": -72.0,
+      "kind": "open"
+    },
+    {
+      "z": -84.0,
+      "kind": "bricked"
+    },
+    {
+      "z": -96.0,
+      "kind": "open"
+    },
+    {
+      "z": -108.0,
+      "kind": "open"
+    }
+  ],
+  "arcade_open_arch_z": [
+    0.0,
+    -12.0,
+    -36.0,
+    -48.0,
+    -72.0,
+    -96.0,
+    -108.0
+  ],
+  "arcade_closed_arch_z": [
+    {
+      "z": -24.0,
+      "kind": "bricked"
+    },
+    {
+      "z": -60.0,
+      "kind": "door"
+    },
+    {
+      "z": -84.0,
+      "kind": "bricked"
+    }
+  ],
+  "coach": {
+    "L": 22.8,
+    "half_w": 1.37,
+    "inner_half_w": 1.27,
+    "floor_y_local": 1.14,
+    "ceil_y_local": 3.38,
+    "door_z_local": [
+      -10.4,
+      10.4
+    ],
+    "door_w": 1.1,
+    "door_head_y_local": 3.1,
+    "bogie_z_local": [
+      -8.6,
+      8.6
+    ],
+    "bogie_scene": "mod_l185_bogie_2axle",
+    "pitch": 23.3,
+    "rail_top_world_y": -0.915,
+    "platform_local_y_in_train": 0.915,
+    "platform_face_dist_from_track": 1.8,
+    "furniture_colliders": [
+      {
+        "center": [
+          1.03,
+          1.62,
+          1.4999999999999996
+        ],
+        "size": [
+          0.52,
+          0.9600000000000002,
+          15.399999999999999
+        ]
+      },
+      {
+        "center": [
+          -1.03,
+          1.62,
+          -2.05
+        ],
+        "size": [
+          0.52,
+          0.9600000000000002,
+          8.3
+        ]
+      },
+      {
+        "center": [
+          -1.03,
+          1.62,
+          7.05
+        ],
+        "size": [
+          0.52,
+          0.9600000000000002,
+          4.299999999999999
+        ]
+      },
+      {
+        "center": [
+          -0.89,
+          1.6,
+          3.5
+        ],
+        "size": [
+          0.8,
+          0.9200000000000002,
+          2.8
+        ]
+      },
+      {
+        "center": [
+          -1.04,
+          1.65,
+          -7.8
+        ],
+        "size": [
+          0.48,
+          1.02,
+          2.6
+        ]
+      }
+    ]
+  },
+  "hst": {
+    "L": 17.8,
+    "bogie_z_local": [
+      -5.9,
+      5.9
+    ],
+    "bogie_scene": "mod_l185_bogie_2axle",
+    "roof_world_y": 3.045
+  },
+  "deltic": {
+    "L": 20.8,
+    "bogie_z_local": [
+      -6.9,
+      6.9
+    ],
+    "bogie_scene": "mod_l185_bogie_3axle",
+    "roof_world_y": 3.005
+  }
+}

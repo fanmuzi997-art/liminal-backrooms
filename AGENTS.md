@@ -1,6 +1,10 @@
 # AGENTS.md
 
-本仓库为 **Godot 4.8+（Forward+ / Jolt Physics）+ Blender 5.x + Python 3** 驱动的 Backrooms（Cluster I / 当前完整实现 Level 0 "Threshold" 无限 3D 多楼层流式漫游）写实 PBR 项目。本文件作为精简入口索引，详细工程规范已按主题拆分至 `.agents/` 目录。
+本仓库为 **Godot 4.8+（Forward+ / Jolt Physics）+ Blender 5.x + Python 3** 驱动的 Backrooms（Cluster I）写实 PBR 项目。当前包含两套**互不连通、各自独立加载**的场景：
+- **Level 185 — "The Next Train to Depart From Platform _____" 试点区**（双拱维多利亚车站 4+4 站台、翻牌时刻表、可上车厢漫游，**当前默认主入口 `run/main_scene`**，规范见 [level-185-pilot.md](.agents/level-185-pilot.md)）。
+- **Level 0 — "Threshold" 无限 3D 多楼层流式漫游**（完整保留，显式加载 `level0_infinite.tscn` / `room0_archive.tscn` 启动）。
+
+本文件作为精简入口索引，详细工程规范已按主题拆分至 `.agents/` 目录。
 
 ---
 
@@ -13,6 +17,7 @@
 | [procedural-world-and-architecture.md](.agents/procedural-world-and-architecture.md) | `2.40m` / `3.60m` 模数、防漏光几何细分与暗腔封闭、32 模块预制件体系、流式区块与分楼层灯光裁剪、互斥错位门洞、跨层 Shader 与 NaN 防护 | 修改建筑几何、程序化生成器、楼梯间或自定义 `.gdshader` 前 |
 | [asset-pipeline.md](.agents/asset-pipeline.md) | 目录职责边界、Blender `.blend → .glb` 导出硬规约、`glb_post_import.gd` 后处理、贴图导入合规与抗摩尔纹 | 新增/修改 3D 模型、贴图、材质或导入配置前 |
 | [commands-and-verification.md](.agents/commands-and-verification.md) | 贴图/模型/预制件/场景全流程重建命令、常见渲染与流式故障速查、提交前验收清单 | 每次重建资产、排查回归或准备提交变更前 |
+| [level-185-pilot.md](.agents/level-185-pilot.md) | Level 185 试点区空间坐标/站台股道/砖拱廊/编组与可进入车厢/翻牌板数据、重建命令、物理测试与 CC BY-SA 署名 | 修改 Level 185 任何几何、列车、记分牌、材质、光影或主入口前 |
 
 ---
 
@@ -29,8 +34,15 @@
 ## 常用快速验证命令
 
 ```powershell
-# 校验全部模型/贴图导入合规 + 双场景无头零报错启动自检
+# 校验全部模型/贴图导入合规（纯标准库，系统 python 为商店占位时可用 Blender Python）
 python tools/configure_imports.py
+
+# 无头零报错启动自检（默认主入口为 Level 185，另两个为保留的 Level 0 场景）
 godot --headless --path . --quit-after 2
+godot --headless --path . --quit-after 2 res://scenes/main/level0_infinite.tscn
 godot --headless --path . --quit-after 2 res://scenes/main/room0_archive.tscn
+
+# D3D12 真显卡回归：Level 185 物理遍历+防黑屏 与 Level 0 1152 帧流式防黑屏
+godot --path . --resolution 1280x720 --script res://tests/level185_pilot.gd
+godot --path . --resolution 640x360 --script res://tests/level0_streaming.gd
 ```

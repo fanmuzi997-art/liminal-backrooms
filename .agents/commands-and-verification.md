@@ -33,15 +33,36 @@ godot --headless --path . --script res://tools/build_modular_kit.gd
 godot --headless --path . --script res://tools/assemble_level0_infinite.gd
 godot --headless --path . --script res://tools/assemble_level0_room.gd
 
-# 6. 无头双场景零报错启动自检
+# 6. 无头多场景零报错启动自检（默认主入口现为 L185，另两个显式指定 L0）
 godot --headless --path . --quit-after 2
+godot --headless --path . --quit-after 2 res://scenes/main/level0_infinite.tscn
 godot --headless --path . --quit-after 2 res://scenes/main/room0_archive.tscn
 
-# 7. 启动实机交互漫游
+# 7. 启动实机交互漫游（默认进入 Level 185）
 godot --path .
 ```
 
-> **提示**：如仅修改了脚本或 Shader，直接跳至第 6/7 步；如修改了灯具或模块预制件参数，仅需重跑 `build_modular_kit.gd`（如有调整环境参数再跑 `assemble_level0_infinite.gd`）。
+> **提示**：如仅修改了 L0 脚本或 Shader，直接跳至第 6/7 步；如修改了 L0 灯具或模块预制件参数，仅需重跑 `build_modular_kit.gd`（如有调整环境参数再跑 `assemble_level0_infinite.gd`）。上述第 1–5 步只针对 Level 0，不会触碰或重建 Level 185 资产。
+
+### 2.1 Level 185 试点区独立重建流程（不触碰任何 Level 0 资产）
+
+Level 185 的贴图、模型、材质、预制件与场景全部由 `l185` 专用脚本生成，与上方 L0 流程解耦。完整命令、Blender 内嵌 Python（`numpy` + `OpenImageIO`）路径、清除 `.godot/imported/l185_*.glb-*` 强制刷新后导入绑定的方法，见 [level-185-pilot.md](level-185-pilot.md) 第 7 节。简版顺序：
+
+```powershell
+$g = $env:GODOT_EXE
+if (-not $g) { $g = 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' }
+$blender = 'F:\SteamLibrary\steamapps\common\Blender\blender.exe'
+$bpy = 'F:\SteamLibrary\steamapps\common\Blender\5.3\python\bin\python.exe'
+
+& $g --path . --resolution 128x128 --script res://tools/bake_level185_signage.gd   # 必须真 GPU 非 headless
+& $bpy tools/generate_level185_textures.py
+& $blender --background --factory-startup --python-exit-code 1 --python tools/build_level185_kit.py
+& $g --headless --import --path .
+& $bpy tools/configure_imports.py
+& $g --headless --path . --script res://tools/build_level185_materials.gd
+& $g --headless --path . --script res://tools/build_level185_kit.gd
+& $g --headless --path . --script res://tools/assemble_level185_pilot.gd
+```
 
 ---
 
@@ -59,14 +80,22 @@ godot --path .
 
 `godot --path . --resolution 640x360 --script res://tests/level0_streaming.gd`
 
-用真实显卡连续跨越 96 个区块并旋转视角，逐帧检查 1,152 帧。出现引擎错误、空图像或整帧纯黑时返回 1。无 D3D12 设备或使用 `--headless` 时返回 2。此测试会直接移动相机，碰撞和步行体验仍需在漫游中检查。
+用真实显卡连续跨越 96 个区块并旋转视角，逐帧检查 1,152 帧（内部显式加载 `level0_infinite.tscn`，不受默认主场景切换影响）。出现引擎错误、空图像或整帧纯黑时返回 1。无 D3D12 设备或使用 `--headless` 时返回 2。此测试会直接移动相机，碰撞和步行体验仍需在漫游中检查。
+
+### Level 185 物理遍历与多角度防黑屏测试
+
+`godot --path . --resolution 1280x720 --script res://tests/level185_pilot.gd`（需要真实 D3D12 窗口，不能加 `--headless`）
+
+检查 336 帧多角度渲染无黑屏与零引擎错误，并用真实 `CharacterBody3D` 物理模拟验证：出生落地、站台长距离行走、开放砖拱通行、砌砖拱/木门拱阻挡、机车驾驶室锁死、上下车门槛坡道登车、车厢过道与贯通风挡穿行至相邻车厢再下车回站台、股道手推车坡道上下闭环、主入口门封闭与无 L0 场景串载。全部通过时输出 `passes=18 failures=0` 并返回 0。
 
 ---
 
 ## 4. 变更验收清单（提交前必查）
 
-- [ ] `python tools/configure_imports.py` 输出 **0 项未合规导入**（全部 `.glb` 绑定 `glb_post_import.gd`、关闭建筑 LOD；全部 3D 贴图开启 Mipmap、BPTC 与正确的法线/粗糙度联动）。
-- [ ] `godot --headless --path . --quit-after 2` 与 `res://scenes/main/room0_archive.tscn` 均零资源缺失、零脚本与着色器报错。
+- [ ] `tools/configure_imports.py` 输出 **0 项未合规导入**（全部 `.glb` 绑定 `glb_post_import.gd`、关闭建筑 LOD；全部 3D 贴图开启 Mipmap、BPTC 与正确的法线/粗糙度设置）。
+- [ ] 三个主场景均无头零报错启动：默认（`level185_pilot.tscn`）、显式 `res://scenes/main/level0_infinite.tscn`、显式 `res://scenes/main/room0_archive.tscn` 均零资源缺失、零脚本与着色器报错。
+- [ ] 若改动涉及 Level 185 或共享导入/后处理/相机管线：`tests/level185_pilot.gd` 18 项全部 PASS 且 `engine_error_count=0`，且 `tests/level0_streaming.gd` 1,152 帧回归通过。
+- [ ] 若改动涉及跨文件文本编辑：确认新文件为无 BOM UTF-8（不要把 GBK 误解码产生的 `鈥?` 等乱码写入注释或 Label 文本）。
 - [ ] 实机检查（RTX / Forward+）：
   - [ ] **隔断 T 型墙角、墙顶与跨楼层无任何漏光**，单色墙面无水平条带或斜向自阴影波纹；
   - [ ] **低头（`-45°`）、平视、抬头及原地 360° 旋转**：墙脚接触阴影与投射阴影均稳定无跳变；

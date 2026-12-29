@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/level185_moquette.gdshader" id="1_argnh"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_moquette_albedo.png" id="2_7tbjg"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_moquette_normal.png" id="3_2dxik"]
+[ext_resource type="Texture2D" path="res://assets/textures/l185_moquette_roughness.png" id="4_xgar5"]
+
+[resource]
+resource_name = "mat_l185_moquette"
+render_priority = 0
+shader = ExtResource("1_argnh")
+shader_parameter/fabric_albedo = ExtResource("2_7tbjg")
+shader_parameter/fabric_normal = ExtResource("3_2dxik")
+shader_parameter/fabric_roughness = ExtResource("4_xgar5")
+shader_parameter/fabric_tint = Color(0.96, 0.97, 1, 1)
+shader_parameter/uv_scale = 1.35
+shader_parameter/normal_strength = 0.48
+shader_parameter/pile_sheen = 0.16

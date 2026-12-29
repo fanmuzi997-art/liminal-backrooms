@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_roof_slate_skin.glb" id="1_i72qg"]
+
+[node name="mod_l185_roof_slate" type="Node3D" unique_id=795904185]
+
+[node name="Model" type="Node3D" parent="." unique_id=515516865 instance=ExtResource("1_i72qg")]

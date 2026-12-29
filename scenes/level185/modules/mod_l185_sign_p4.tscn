@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/l185_platform_sign.glb" id="1_5niqd"]
+[ext_resource type="Material" path="res://materials/mat_l185_sign_p4.tres" id="2_3isb8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_cqdfo"]
+size = Vector2(0.965, 0.482)
+
+[sub_resource type="QuadMesh" id="QuadMesh_aw3tk"]
+size = Vector2(0.965, 0.482)
+
+[node name="mod_l185_sign_p4" type="Node3D" unique_id=1710313240]
+
+[node name="FrameModel" type="Node3D" parent="." unique_id=1896232440 instance=ExtResource("1_5niqd")]
+
+[node name="SignFaceFront" type="MeshInstance3D" parent="." unique_id=836350028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0285)
+material_override = ExtResource("2_3isb8")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cqdfo")
+
+[node name="SignFaceBack" type="MeshInstance3D" parent="." unique_id=423524171]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.0285)
+material_override = ExtResource("2_3isb8")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_aw3tk")
